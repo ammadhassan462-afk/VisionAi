@@ -1,0 +1,207 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="relative w-full h-[500px] md:h-[550px] overflow-hidden group">
+    <div id="carousel-track" class="flex transition-transform duration-700 ease-in-out h-full">
+        <!-- Clone of Last Slide -->
+        {% with tool = featured_tools|last %}
+        <div class="carousel-slide min-w-full h-full relative" data-index="clone-last">
+            <!-- Background -->
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=2000"
+                    alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+            </div>
+            <!-- Content -->
+            <div class="relative container mx-auto px-4 md:px-16 h-full flex items-center">
+                <div class="max-w-xl space-y-5">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-semibold gradient-bg text-primary-foreground">Featured</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium glass neon-border text-primary">{{
+                            tool.pricing }}</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">{{ tool.name }}</h2>
+                    <p class="text-lg text-muted-foreground leading-relaxed">{{ tool.description }}</p>
+                    <a href="{{ tool.website }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg gradient-bg text-white font-semibold text-sm hover:opacity-90 transition-opacity hover:neon-glow">
+                        Visit Website
+                        <i data-lucide="external-link" class="h-4 w-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endwith %}
+
+        {% for tool in featured_tools %}
+        <div class="carousel-slide min-w-full h-full relative" data-index="{{ loop.index0 }}">
+            <!-- Background -->
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=2000"
+                    alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative container mx-auto px-4 md:px-16 h-full flex items-center">
+                <div class="max-w-xl space-y-5">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-semibold gradient-bg text-primary-foreground">Featured</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium glass neon-border text-primary">{{
+                            tool.pricing }}</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">{{ tool.name }}</h2>
+                    <p class="text-lg text-muted-foreground leading-relaxed">{{ tool.description }}</p>
+                    <div class="flex items-center gap-1">
+                        {% for i in range(5) %}
+                        <i data-lucide="star"
+                            class="h-4 w-4 {% if i < tool.rating %}text-primary fill-primary{% else %}text-muted{% endif %}"></i>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ tool.website }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg gradient-bg text-white font-semibold text-sm hover:opacity-90 transition-opacity hover:neon-glow">
+                        Visit Website
+                        <i data-lucide="external-link" class="h-4 w-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Clone of First Slide -->
+        {% with tool = featured_tools|first %}
+        <div class="carousel-slide min-w-full h-full relative" data-index="clone-first">
+            <!-- Background -->
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=2000"
+                    alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+            </div>
+            <!-- Content -->
+            <div class="relative container mx-auto px-4 md:px-16 h-full flex items-center">
+                <div class="max-w-xl space-y-5">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-semibold gradient-bg text-primary-foreground">Featured</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium glass neon-border text-primary">{{
+                            tool.pricing }}</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">{{ tool.name }}</h2>
+                    <p class="text-lg text-muted-foreground leading-relaxed">{{ tool.description }}</p>
+                    <a href="{{ tool.website }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg gradient-bg text-white font-semibold text-sm hover:opacity-90 transition-opacity hover:neon-glow">
+                        Visit Website
+                        <i data-lucide="external-link" class="h-4 w-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endwith %}
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button id="prev-slide"
+        class="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass hover:neon-glow transition-all text-foreground z-10">
+        <i data-lucide="chevron-left" class="h-5 w-5"></i>
+    </button>
+    <button id="next-slide"
+        class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass hover:neon-glow transition-all text-foreground z-10">
+        <i data-lucide="chevron-right" class="h-5 w-5"></i>
+    </button>
+
+    <!-- Dots -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+        {% for tool in featured_tools %}
+        <button
+            class="carousel-dot h-2 rounded-full transition-all {% if loop.first %}w-8 bg-primary{% else %}w-2 bg-muted-foreground/40{% endif %}"
+            data-index="{{ loop.index0 }}"></button>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-12 space-y-10">
+    <!-- Search Bar -->
+    <div class="relative max-w-2xl mx-auto group">
+        <i data-lucide="search"
+            class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors"></i>
+        <input type="text" id="search-input" placeholder="Search AI tools..."
+            class="w-full h-14 pl-12 pr-4 rounded-2xl glass border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-foreground transition-all">
+    </div>
+
+    <!-- Category Filter -->
+    <div id="categories" class="flex flex-wrap items-center justify-center gap-2">
+        {% for cat in categories %}
+        <button
+            class="category-btn px-4 py-2 rounded-full glass text-sm font-medium transition-all hover:neon-glow active:scale-95 {% if cat.id == 'all' %}bg-primary text-primary-foreground border-primary{% else %}text-muted-foreground{% endif %}"
+            data-category="{{ cat.id }}">
+            <span class="mr-2">{{ cat.emoji }}</span>{{ cat.label }}
+        </button>
+        {% endfor %}
+    </div>
+
+    <!-- Tools Header -->
+    <div id="tools" class="flex items-center gap-3">
+        <i data-lucide="sparkles" class="h-5 w-5 text-primary"></i>
+        <h2 id="category-title" class="text-2xl font-bold text-foreground">All Tools</h2>
+        <span id="tools-count" class="text-sm text-muted-foreground">({{ tools|length }} tools)</span>
+    </div>
+
+    <!-- Tool Grid -->
+    <div id="tool-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {% for tool in tools %}
+        <div class="tool-card group glass rounded-xl p-5 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.03] hover:neon-glow cursor-pointer"
+            data-categories='{{ tool.category|tojson }}' data-name="{{ tool.name|lower }}"
+            data-description="{{ tool.description|lower }}">
+            <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="h-10 w-10 rounded-lg gradient-bg flex items-center justify-center text-primary-foreground font-bold text-lg">
+                        {{ tool.name[0] }}
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-foreground text-sm">{{ tool.name }}</h3>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            {% for i in range(5) %}
+                            <i data-lucide="star"
+                                class="h-3 w-3 {% if i < tool.rating %}text-primary fill-primary{% else %}text-muted{% endif %}"></i>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border 
+                    {% if tool.pricing == 'Free' %}bg-emerald-500/20 text-emerald-400 border-emerald-500/30
+                    {% elif tool.pricing == 'Freemium' %}bg-primary/20 text-primary border-primary/30
+                    {% else %}bg-secondary/20 text-secondary border-secondary/30{% endif %}">
+                    {{ tool.pricing }}
+                </span>
+            </div>
+            <p class="text-muted-foreground text-sm leading-relaxed flex-1">{{ tool.description }}</p>
+            <div class="flex flex-wrap gap-1.5">
+                {% for cat in tool.category %}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-muted-foreground">{{ cat
+                    }}</span>
+                {% endfor %}
+            </div>
+            <a href="{{ tool.website }}" target="_blank" rel="noopener noreferrer"
+                class="try-it-btn flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300">
+                Try It
+                <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- No Results -->
+    <div id="no-results" class="hidden flex flex-col items-center justify-center py-20 text-muted-foreground gap-4">
+        <i data-lucide="search-x" class="h-12 w-12"></i>
+        <p class="text-lg font-medium">No tools found</p>
+        <p class="text-sm">Try adjusting your search or filters.</p>
+    </div>
+</main>
+{% endblock %}

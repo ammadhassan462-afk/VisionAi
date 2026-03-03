@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* Base Styles */
+:root {
+  --background: 220 20% 4%;
+  --foreground: 210 40% 95%;
+  --card: 220 20% 7%;
+  --card-foreground: 210 40% 95%;
+  --popover: 220 20% 7%;
+  --popover-foreground: 210 40% 95%;
+  --primary: 187 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 267 100% 50%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 220 15% 12%;
+  --muted-foreground: 215 20% 55%;
+  --accent: 267 100% 50%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 220 15% 15%;
+  --input: 220 15% 15%;
+  --ring: 187 100% 50%;
+  --radius: 0.75rem;
+  --neon-blue: 187 100% 50%;
+  --neon-purple: 267 100% 50%;
+  --glass-bg: 220 20% 8%;
+  --glass-border: 220 15% 18%;
+}
+
+.light {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 98%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 187 100% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 267 80% 55%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 220 14% 94%;
+  --muted-foreground: 220 9% 46%;
+  --accent: 267 80% 55%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 88%;
+  --input: 220 13% 88%;
+  --ring: 187 100% 42%;
+  --neon-blue: 187 100% 42%;
+  --neon-purple: 267 80% 55%;
+  --glass-bg: 220 14% 96%;
+  --glass-border: 220 13% 85%;
+}
+
+.dark {
+  /* No changes needed here as :root is already dark by default,
+     but we keep it for class-based selection if needed */
+}
+
+/* Dark mode variables removed here as they are now in :root */
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism */
+.glass {
+  background: hsl(var(--glass-bg) / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--glass-border) / 0.4);
+}
+
+.dark .glass {
+  background: hsl(var(--glass-bg) / 0.6);
+}
+
+.glass-strong {
+  background: hsl(var(--glass-bg) / 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--glass-border) / 0.5);
+}
+
+.dark .glass-strong {
+  background: hsl(var(--glass-bg) / 0.8);
+}
+
+/* Utilities */
+.neon-glow {
+  box-shadow: 0 0 10px hsl(var(--neon-purple) / 0.2), 0 0 20px hsl(var(--neon-purple) / 0.05);
+}
+
+.try-it-btn {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground)) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group:hover .try-it-btn,
+.try-it-btn:hover {
+  background: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-purple)));
+  color: white !important;
+  box-shadow: 0 0 15px hsl(var(--neon-purple) / 0.3), 0 0 30px hsl(var(--neon-purple) / 0.1);
+  transform: translateY(-2px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-purple)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-purple)));
+}
+
+.spotlight {
+  background-image: radial-gradient(ellipse 80% 60% at var(--spotlight-x, 50%) var(--spotlight-y, 0%),
+      hsl(var(--neon-blue) / 0.12) 0%,
+      hsl(var(--neon-purple) / 0.06) 40%,
+      transparent 80%);
+  background-attachment: fixed;
+}
+
+/* Scroll Reveal */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}

@@ -1,0 +1,284 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div id="admin-login" class="min-h-screen flex items-center justify-center bg-background">
+    <div class="glass-strong rounded-2xl p-8 w-full max-w-sm space-y-4">
+        <div class="flex items-center justify-center">
+            <div class="h-14 w-14 rounded-full gradient-bg flex items-center justify-center">
+                <i data-lucide="lock" class="h-6 w-6 text-primary-foreground"></i>
+            </div>
+        </div>
+        <h1 class="text-xl font-bold text-foreground text-center">Admin Access</h1>
+        <input type="password" id="admin-password" placeholder="Enter password"
+            class="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary">
+        <p id="login-error" class="hidden text-destructive text-sm text-center">Wrong password</p>
+        <button id="login-btn"
+            class="w-full py-3 rounded-lg gradient-bg text-primary-foreground font-semibold">Login</button>
+        <a href="/" class="block text-center text-sm text-muted-foreground hover:text-foreground transition-colors">←
+            Back to site</a>
+    </div>
+</div>
+
+<div id="admin-panel" class="hidden min-h-screen bg-background pt-16">
+    <header class="glass-strong fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="/"
+                    class="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+                    <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                    <span class="text-sm">Back</span>
+                </a>
+                <span class="text-xl font-bold gradient-text">Admin Panel</span>
+            </div>
+            <button id="add-tool-btn"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg gradient-bg text-primary-foreground text-sm font-semibold">
+                <i data-lucide="plus" class="h-4 w-4"></i> Add Tool
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-6">
+        <!-- Form Modal-like -->
+        <div id="tool-form-container" class="hidden glass-strong rounded-xl p-6 space-y-4 animate-fade-in">
+            <div class="flex items-center justify-between">
+                <h2 id="form-title" class="text-lg font-bold text-foreground">Add New Tool</h2>
+                <button type="button" id="close-form"><i data-lucide="x"
+                        class="h-5 w-5 text-muted-foreground"></i></button>
+            </div>
+
+            <form id="tool-form" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input id="tool-name" required placeholder="Tool Name *"
+                        class="px-4 py-2.5 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary text-sm">
+                    <input id="tool-website" required placeholder="Website URL *"
+                        class="px-4 py-2.5 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary text-sm">
+                </div>
+
+                <textarea id="tool-description" placeholder="Short description" rows="2"
+                    class="w-full px-4 py-2.5 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary text-sm"></textarea>
+
+                <div class="flex flex-wrap gap-2">
+                    {% for cat in categories if cat.id != 'all' %}
+                    <button type="button"
+                        class="form-category-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all glass text-muted-foreground"
+                        data-id="{{ cat.id }}">
+                        {{ cat.emoji }} {{ cat.label }}
+                    </button>
+                    {% endfor %}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <select id="tool-pricing"
+                        class="px-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm">
+                        <option value="Free">Free</option>
+                        <option value="Freemium">Freemium</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                    <select id="tool-status"
+                        class="px-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                    <label class="flex items-center gap-2 text-sm text-foreground">
+                        <input type="checkbox" id="tool-featured" class="accent-primary">
+                        Featured
+                    </label>
+                    <label class="flex items-center gap-2 text-sm text-foreground">
+                        Rating:
+                        <select id="tool-rating"
+                            class="px-2 py-1 rounded border border-border bg-background text-foreground text-sm">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5" selected>5</option>
+                        </select>
+                    </label>
+                </div>
+
+                <button type="submit"
+                    class="flex items-center gap-2 px-6 py-2.5 rounded-lg gradient-bg text-primary-foreground font-semibold text-sm">
+                    <i data-lucide="save" class="h-4 w-4"></i> <span id="submit-btn-text">Add Tool</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Tools Table -->
+        <div class="glass-strong rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-border">
+                            <th class="text-left px-4 py-3 text-muted-foreground font-medium">Name</th>
+                            <th class="text-left px-4 py-3 text-muted-foreground font-medium hidden md:table-cell">
+                                Category</th>
+                            <th class="text-left px-4 py-3 text-muted-foreground font-medium">Status</th>
+                            <th class="text-left px-4 py-3 text-muted-foreground font-medium">Pricing</th>
+                            <th class="text-right px-4 py-3 text-muted-foreground font-medium">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-tool-list">
+                        {% for tool in tools %}
+                        <tr class="border-b border-border/50 hover:bg-muted/50 transition-colors"
+                            data-id="{{ tool.id }}">
+                            <td class="px-4 py-3 text-foreground font-medium tool-name">{{ tool.name }}</td>
+                            <td class="px-4 py-3 text-muted-foreground hidden md:table-cell tool-category">{{
+                                tool.category|join(', ') }}</td>
+                            <td class="px-4 py-3">
+                                <span
+                                    class="tool-status px-2 py-0.5 rounded-full text-xs font-medium {% if tool.status == 'Active' %}bg-emerald-500/20 text-emerald-600 dark:text-emerald-400{% else %}bg-destructive/20 text-destructive{% endif %}">
+                                    {{ tool.status }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-muted-foreground tool-pricing">{{ tool.pricing }}</td>
+                            <td class="px-4 py-3 text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <button
+                                        class="edit-tool-btn p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                                        data-tool='{{ tool|tojson }}'>
+                                        <i data-lucide="edit-2" class="h-4 w-4"></i>
+                                    </button>
+                                    <button
+                                        class="delete-tool-btn p-1.5 rounded-lg hover:bg-destructive/20 transition-colors text-muted-foreground hover:text-destructive"
+                                        data-id="{{ tool.id }}">
+                                        <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    const ADMIN_PASSWORD = "admin123";
+    const loginDiv = document.getElementById('admin-login');
+    const adminPanel = document.getElementById('admin-panel');
+
+    // Login logic
+    document.getElementById('login-btn').addEventListener('click', () => {
+        const pass = document.getElementById('admin-password').value;
+        if (pass === ADMIN_PASSWORD) {
+            loginDiv.classList.add('hidden');
+            adminPanel.classList.remove('hidden');
+        } else {
+            document.getElementById('login-error').classList.remove('hidden');
+        }
+    });
+
+    // Form logic
+    const formContainer = document.getElementById('tool-form-container');
+    const toolForm = document.getElementById('tool-form');
+    const catBtns = document.querySelectorAll('.form-category-btn');
+    let selectedCategories = [];
+
+    document.getElementById('add-tool-btn').addEventListener('click', () => {
+        resetForm();
+        formContainer.classList.remove('hidden');
+        document.getElementById('form-title').textContent = 'Add New Tool';
+        document.getElementById('submit-btn-text').textContent = 'Add Tool';
+    });
+
+    document.getElementById('close-form').addEventListener('click', () => {
+        formContainer.classList.add('hidden');
+    });
+
+    catBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            if (selectedCategories.includes(id)) {
+                selectedCategories = selectedCategories.filter(c => c !== id);
+                btn.classList.add('glass', 'text-muted-foreground');
+                btn.classList.remove('gradient-bg', 'text-primary-foreground');
+            } else {
+                selectedCategories.push(id);
+                btn.classList.remove('glass', 'text-muted-foreground');
+                btn.classList.add('gradient-bg', 'text-primary-foreground');
+            }
+        });
+    });
+
+    function resetForm() {
+        toolForm.reset();
+        document.getElementById('edit-id').value = '';
+        selectedCategories = [];
+        catBtns.forEach(btn => {
+            btn.classList.add('glass', 'text-muted-foreground');
+            btn.classList.remove('gradient-bg', 'text-primary-foreground');
+        });
+    }
+
+    toolForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const toolData = {
+            id: document.getElementById('edit-id').value,
+            name: document.getElementById('tool-name').value,
+            website: document.getElementById('tool-website').value,
+            description: document.getElementById('tool-description').value,
+            category: selectedCategories,
+            pricing: document.getElementById('tool-pricing').value,
+            status: document.getElementById('tool-status').value,
+            featured: document.getElementById('tool-featured').checked,
+            rating: parseInt(document.getElementById('tool-rating').value)
+        };
+
+        const response = await fetch('/api/tools', {
+            method: toolData.id ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(toolData)
+        });
+
+        if (response.ok) {
+            location.reload();
+        }
+    });
+
+    // Edit and Delete
+    document.querySelectorAll('.edit-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tool = JSON.parse(btn.getAttribute('data-tool'));
+            document.getElementById('edit-id').value = tool.id;
+            document.getElementById('tool-name').value = tool.name;
+            document.getElementById('tool-website').value = tool.website;
+            document.getElementById('tool-description').value = tool.description;
+            document.getElementById('tool-pricing').value = tool.pricing;
+            document.getElementById('tool-status').value = tool.status;
+            document.getElementById('tool-featured').checked = tool.featured;
+            document.getElementById('tool-rating').value = tool.rating;
+
+            selectedCategories = [...tool.category];
+            catBtns.forEach(b => {
+                const id = b.getAttribute('data-id');
+                if (selectedCategories.includes(id)) {
+                    b.classList.remove('glass', 'text-muted-foreground');
+                    b.classList.add('gradient-bg', 'text-primary-foreground');
+                } else {
+                    b.classList.add('glass', 'text-muted-foreground');
+                    b.classList.remove('gradient-bg', 'text-primary-foreground');
+                }
+            });
+
+            formContainer.classList.remove('hidden');
+            document.getElementById('form-title').textContent = 'Edit Tool';
+            document.getElementById('submit-btn-text').textContent = 'Update Tool';
+        });
+    });
+
+    document.querySelectorAll('.delete-tool-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            if (confirm('Are you sure you want to delete this tool?')) {
+                const id = btn.getAttribute('data-id');
+                const response = await fetch(`/api/tools/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    location.reload();
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
